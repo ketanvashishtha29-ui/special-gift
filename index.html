@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Cute Babu ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff7495;
+            --soft-pink: #ffb3c6;
+            --light-pink: #ffe5ec;
+            --garden-green: #d8f3dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--light-pink);
+            overflow: hidden;
+            height: 100vh;
+            height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- PAGE 1: PASSWORD SCREEN --- */
+        #password-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 116, 149, 0.2);
+            z-index: 10;
+            transition: all 0.4s ease;
+            width: 85%;
+            max-width: 350px;
+        }
+
+        .heading {
+            color: var(--primary-pink);
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px; /* Prevents iOS auto-zoom */
+            text-align: center;
+            transition: 0.3s;
+            color: #555;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 10px rgba(255, 116, 149, 0.3);
+        }
+
+        .btn {
+            margin-top: 15px;
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 116, 149, 0.4);
+            width: 100%;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            color: #d90429;
+            font-size: 13px;
+            margin-top: 15px;
+            font-weight: 500;
+            display: none;
+            line-height: 1.4;
+        }
+
+        /* --- BACKGROUND HEARTS --- */
+        .bg-heart {
+            position: absolute;
+            color: var(--soft-pink);
+            opacity: 0.5;
+            animation: floatUp 4s infinite linear;
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        /* --- PAGE 2: GARDEN SCREEN --- */
+        #garden-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            background: linear-gradient(to bottom, #aaccff 0%, #e4f0ec 65%, var(--garden-green) 100%);
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .garden-floor {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20vh;
+            background-color: #74c69d;
+            border-top-left-radius: 50% 15px;
+            border-top-right-radius: 50% 15px;
+        }
+
+        .home-container {
+            position: absolute;
+            bottom: 12vh;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            z-index: 8;
+            text-align: center;
+            width: 120px;
+        }
+
+        .home-icon {
+            font-size: 80px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+            animation: bounce 2s infinite ease-in-out;
+            display: inline-block;
+        }
+        
+        .click-me-tag {
+            background: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--primary-pink);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            margin-top: -5px;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        .butterfly {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 7;
+            animation: fly linear infinite;
+        }
+
+        /* --- POPUP MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            z-index: 20;
+            width: 85%;
+            max-width: 320px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+        }
+
+        .modal.show {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .modal h2 {
+            color: var(--primary-pink);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .modal p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 15;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .falling-heart {
+            position: fixed;
+            color: #ff3366;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 25;
+            animation: fall linear forwards;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @keyframes fly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(40px, -30px) rotate(15deg); }
+            50% { transform: translate(80px, 10px) rotate(-10deg); }
+            75% { transform: translate(30px, -50px) rotate(20deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) scale(0); opacity: 1; }
+            100% { transform: translateY(105vh) scale(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-bg"></div>
+
+    <div id="password-page">
+        <div class="heading">Hey Beautiful! 🌸<br>Enter Secret Password:</div>
+        <input type="text" id="password-input" class="input-field" placeholder="Type here..." autocomplete="off" autocapitalize="none">
+        <button class="btn" onclick="checkPassword()">Open Room ✨</button>
+        <div class="error-msg" id="error-message">Aap pyaar hi nhi krte ho wapis try kro 🥺👉👈</div>
+    </div>
+
+    <div id="garden-page">
+        <div style="position: absolute; top: 20px; right: 25px; font-size: 35px; animation: bounce 4s infinite ease-in-out;">☀️</div>
+        <div style="position: absolute; top: 35px; left: 8%; font-size: 25px; opacity: 0.8;">☁️</div>
+        <div style="position: absolute; top: 70px; right: 20%; font-size: 22px; opacity: 0.7;">☁️</div>
+
+        <div class="garden-floor"></div>
+
+        <div class="home-container" id="home-btn">
+            <div class="home-icon">🏡</div>
+            <div class="click-me-tag">Click Me!</div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="modal" id="love-modal">
+        <h2>I love you babu! ❤️</h2>
+        <p>Aap mere sabse pyaare aur special insan ho! Humesha aise hi muskuraate rhena. 💖💖💖</p>
+        <button class="btn" onclick="closeModal()">Close 🌸</button>
+    </div>
+
+    <script>
+        // Background Floating Hearts
+        const bgContainer = document.getElementById('hearts-bg');
+        const heartEmojis = ['❤️', '💖', '🌸', '✨', '💕'];
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            heart.style.fontSize = Math.random() * 12 + 12 + 'px';
+            bgContainer.appendChild(heart);
+        }
+
+        // Password Check Logic
+        function checkPassword() {
+            const userInput = document.getElementById('password-input').value.trim().toLowerCase();
+            const errorText = document.getElementById('error-message');
+            const passwordPage = document.getElementById('password-page');
+            const gardenPage = document.getElementById('garden-page');
+
+            document.getElementById('password-input').blur();
+
+            if (userInput === 'dumbo') {
+                errorText.style.display = 'none';
+                passwordPage.style.opacity = '0';
+                passwordPage.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    passwordPage.style.display = 'none';
+                    bgContainer.style.display = 'none';
+                    gardenPage.style.display = 'block';
+                    generateButterflies();
+                }, 400);
+            } else {
+                errorText.style.display = 'block';
+                const inputField = document.getElementById('password-input');
+                inputField.style.animation = 'none';
+                void inputField.offsetWidth; 
+                inputField.style.animation = 'shake 0.3s ease-in-out';
+            }
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Butterflies Generator
+        function generateButterflies() {
+            const garden = document.getElementById('garden-page');
+            const butterflyTypes = ['🦋', '🌸', '✨', '💛']; 
+            for (let i = 0; i < 12; i++) {
+                let bf = document.createElement('div');
+                bf.classList.add('butterfly');
+                bf.innerText = butterflyTypes[Math.floor(Math.random() * butterflyTypes.length)];
+                bf.style.left = Math.random() * 80 + 'vw';
+                bf.style.top = (Math.random() * 50 + 10) + 'vh';
+                let speed = Math.random() * 5 + 4; 
+                bf.style.animation = `fly ${speed}s infinite linear`;
+                bf.style.animationDelay = Math.random() * 3 + 's';
+                bf.style.fontSize = Math.random() * 10 + 20 + 'px';
+                garden.appendChild(bf);
+            }
+        }
+
+        // Interactive Click/Touch Events
+        const homeBtn = document.getElementById('home-btn');
+        homeBtn.addEventListener('click', showLoveMessage);
+        homeBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            showLoveMessage();
+        });
+
+        const overlay = document.getElementById('overlay');
+        overlay.addEventListener('click', closeModal);
+
+        function showLoveMessage() {
+            document.getElementById('overlay').style.display = 'block';
+            const modal = document.getElementById('love-modal');
+            modal.style.display = 'block';
+            setTimeout(() => modal.classList.add('show'), 10);
+
+            for (let i = 0; i < 35; i++) {
+                setTimeout(createFallingHeart, i * 80);
+            }
+        }
+
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            const loveEmojis = ['❤️', '💖', '💘', '💝', '💕'];
+            heart.innerText = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('love-modal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.getElementById('overlay').style.display = 'none';
+            }, 250);
+        }
+    </script>
+</body>
+</html>
